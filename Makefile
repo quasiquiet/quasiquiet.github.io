@@ -1,7 +1,11 @@
-pages := $(patsubst %.md,%.html,$(wildcard *.md))
+pages  := $(patsubst %.md,%.html,$(wildcard *.md))
+PANDOC := pandoc -f markdown --math-method=mathml --shift-heading-level-by=1
 
-.PHONY: all
-all: $(pages)
+.PHONY: all index.html
+all: $(pages) index.html
 
-%.html: %.md template.html macros.tex
-	pandoc -f markdown --math-method=mathml --shift-heading-level-by=1 --template=template.html -o $@ macros.tex $<
+%.html: %.md template.html macros.tex toggle.lua
+	$(PANDOC) --lua-filter=toggle.lua --template=template.html -o $@ macros.tex $<
+
+index.html:
+	python3 lists.py | $(PANDOC) --template=home.html -o $@ macros.tex -
