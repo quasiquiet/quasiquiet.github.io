@@ -1,0 +1,55 @@
+# README
+
+personal github.io page
+ 
+uses pandoc for nice html from markdown, uses Make because it's simple and i can't be bothered with anything more complicated (until i need it)
+
+## Markdown format
+ 
+YAML header is as follows:
+ 
+       ---
+       title: post-title
+       date: yyyy-mm-dd
+       tags: [tcs, complexity, hegel]
+       ---
+ 
+NOTE: A title with a colon in it needs quotes e.g. title: "Grover: part two".
+
+a name starting with an underscore is a draft... or something that i deem not ready for publishing? it'll be in the repo but it won't be on the github.io page itself... or i may just not push it
+ 
+
+to publish a post, 
+
+```
+       mv _post.md post.md
+       make
+```
+ 
+## Toggleable Headings
+ 
+every heading folds. This one starts folded:
+ 
+```
+       # Heading {.closed}
+```
+ 
+this hides a detail in the middle of a section... the first line is what you click:
+```
+       ::: details
+       the derivation
+ 
+       :::
+```
+ 
+
+### Details
+
+#### `lists.py`
+
+there's a python script called `lists.py`, its purpose is simple, im too lazy to actually make the title name consistent between the "home page" and what i have on my header so this settles it for me.
+it uses regex to get the title that's in the yaml header and just uses this to make index.html
+
+#### `macros.tex`
+
+an ever-expanding list of latex commands that i frequently use e.g. braket notation, ill add them as and when i need

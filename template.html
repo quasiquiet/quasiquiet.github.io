@@ -9,9 +9,12 @@
 <body>
 
 <header>
-  <p><a href="index.html">quasiquiet</a></p>
-  <time>$date$</time>
+  <p><a href="index.html">quasiquiet</a> &emsp; <a href="about.html">About me</a></p>
+  $if(date)$<time>$date$</time>$endif$
   <h1>$title$</h1>
+$for(tags)$
+  <span class="tag">#$tags$</span>
+$endfor$
 </header>
 
 <main>
