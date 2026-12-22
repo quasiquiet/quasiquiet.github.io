@@ -1,0 +1,38 @@
+/* The whole look of the blog. To make it yours, start with --ink. */
+
+:root {
+  color-scheme: light dark;               /* follow the reader's system setting */
+  --ink: light-dark(#0a5c46, #84d6b5);    /* links */
+  --pencil: light-dark(#5c6663, #a9b4b1); /* dates */
+}
+
+body {
+  max-width: 36rem;
+  margin: auto;
+  padding: 3rem 1.25rem;
+  font: 1.125rem/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+}
+
+header { margin-bottom: 2rem; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h2 { margin: 2em 0 .5em; font-size: 1.25rem; line-height: 1.3; }
+p, ul, ol, pre { margin: 0 0 1em; }
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .15em; }
+time { color: var(--pencil); font-variant-numeric: tabular-nums; }
+img { max-width: 100%; height: auto; }
+figure { margin: 0 0 1em; }
+hr { margin: 2em 0 1em; border: 0; border-top: 1px solid var(--pencil); }
+code, pre { font: 1rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+pre, math[display="block"] { overflow-x: auto; }
+
+.posts { padding: 0; list-style: none; }
+.posts li { margin-bottom: .4em; }
+.posts time { margin-right: .5em; }
+
+/* On wide screens the dates hang in the left margin */
+@media (min-width: 48rem) {
+  body { padding-top: 6rem; padding-left: 9rem; }
+  .posts time, header time { float: left; margin-left: -9rem; }
+  header time { margin-top: .55em; } /* level with the title */
+}
