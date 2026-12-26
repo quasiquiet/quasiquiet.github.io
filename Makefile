@@ -9,3 +9,5 @@ all: $(pages) index.html
 
 index.html:
 	python3 lists.py | $(PANDOC) --template=home.html -o $@ macros.tex -
+
+time: all

@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$pagetitle$ | quasiquiet</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="hourglass.svg">
+	<script>
+	// on the other C(14, 3) days, this is a maths blog
+	const d = new Date();
+	if (d.getMonth() == 2 && d.getDate() == 14) document.documentElement.className = "hers";
+	</script>
 </head>
 <body>
 
 <header>
   <p><a href="index.html">quasiquiet</a> &emsp; <a href="about.html">about me</a></p>
-  $if(date)$<time>$date$</time>$endif$
+    $if(date)$<time datetime="$date$T03:14">$date$</time>$endif$
   <h1>$title$</h1>
 $for(tags)$
   <span class="tag">#$tags$</span>
@@ -18,8 +24,11 @@ $endfor$
 </header>
 
 <main>
+<!-- tick -->
 $body$
+<!-- tock -->
 </main>
 
 </body>
+<!-- 奉納 -->
 </html>

@@ -1,5 +1,3 @@
-/* The whole look of the blog. To make it yours, start with --ink. */
-
 :root {
   color-scheme: light dark;               /* follow the reader's system setting */
   --ink: light-dark(#0a5c46, #84d6b5);    /* links */
@@ -9,7 +7,7 @@
 body {
   max-width: 36rem;
   margin: auto;
-  padding: 3rem 1.25rem;
+  padding: 3.14rem 1.25rem;
   font: 1.125rem/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
 }
 
@@ -32,7 +30,7 @@ pre, math[display="block"] { overflow-x: auto; }
 .posts .tag { margin-left: .5em; }
 .tag { color: var(--pencil); font-size: 1rem; white-space: nowrap; }
 
-/* Headings open and close; the triangle hangs outside the text */
+/* headings open and close; the triangle hangs outside the text */
 summary { margin: 2em 0 .5em; cursor: pointer; list-style-position: outside; }
 summary::marker { color: var(--pencil); font-size: .75em; }
 summary > :not(math) { display: inline; }
@@ -40,9 +38,16 @@ h3 { font-size: 1em; } /* so that ## is smaller than # */
 .details { padding-left: 1.25rem; }
 .details > summary { margin: 0 0 1em; }
 
-/* On wide screens the dates hang in the left margin */
+/* on wide screens the dates hang in the left margin */
 @media (min-width: 48rem) {
   body { padding-top: 6rem; padding-left: 9rem; }
   .posts time, header time { float: left; margin-left: -9rem; }
   header time { margin-top: .55em; } /* level with the title */
 }
+
+/* blue hour */
+:root { --blue-hour: light-dark(#1d1797, #6879c7); }
+time, a[title^="accessed"], .proof > :last-child::after { color: var(--blue-hour); }
+.proof > :last-child::after { content: "⧗"; float: right; }
+
+.hers main:has([title^="accessed"]) p + p::first-letter { color: var(--blue-hour); font-weight: bold; }
